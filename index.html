@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{background-color: antiquewhite;}
+        .neg{background-color: antiquewhite;
+        border: 3px solid black;
+    height: 500px;
+width: 400px;
+margin-left: 350px;
+margin-top: 100px;
+}
+        .xoyr{background-color:antiquewhite;
+        border: 3px solid black;
+        height: 500px;
+        width: 400px;
+    margin-left: 800px;
+margin-top: -505px;}
+#btn{margin-left: 150px;
+background-color: blanchedalmond;
+font-size: 25px;}
+#btn1{margin-left: 150px;
+background-color:  blanchedalmond;
+font-size: 25px;}
+#shoozurag{margin-left: 100px;
+height: 200px;
+width: 200px;}
+#shoozurag1{margin-left: 100px;
+height: 200px;
+width: 200px;}
+#ustagax{background-color:  blanchedalmond;
+font-size: 25px;
+margin-left: 160px;}
+#ustagax1{background-color: blanchedalmond;
+font-size: 25px;
+margin-left: 160px;}
+h1{margin-left: 140px;}
+    </style>
+</head>
+<body>
+<div class="neg"><h1>Тоглогч 1</h1> 
+    <button id="btn">шоо хаях</button>
+    <h1 id="shooToo">0</h1>
+    <img id="shoozurag" src="shoo1.png" alt="">
+   <br> <button id="ustagax">Эхлэх</button>
+</div>
+
+<div class="xoyr"><h1>Тоглогч 2</h1>
+    <button id="btn1">шоо хаях</button>
+    <h1 id="shooToo1">0</h1>
+    <img id="shoozurag1" src="shoo1.png" alt="">
+   <br> <button id="ustagax1">Эхлэх</button>
+</div>
+<a href="7.2.html">Daraagin togloom</a>
+<script>
+        let zurag=document.getElementById("shoozurag");
+        let btn=document.getElementById("btn");
+        let too=document.getElementById("shooToo");
+        let sum=Number(localStorage.getItem("nemex"))||0;
+        too.innerHTML=sum;
+        let count=0;
+        let ustgax=document.getElementById("ustagax")
+        btn.addEventListener("click", function(){
+if(count < 6){
+    let randomtoo=Math.floor(Math.random()*6)+1;
+    sum+=randomtoo;
+    zurag.src="shoo"+randomtoo+".png";
+    too.innerHTML=sum;
+    localStorage.setItem("nemex",sum);
+count++;
+    if(count==5){
+    btn.style.display="none";
+}
+shalgax(); 
+}});
+ustgax.addEventListener("click", function(){
+    localStorage.setItem("nemex",0);
+    sum = 0;
+    too.innerHTML = 0;
+    count = 0;
+    btn.style.display = "block";
+});
+
+
+       let zurag1=document.getElementById("shoozurag1");
+        let btn1=document.getElementById("btn1");
+        let too1=document.getElementById("shooToo1");
+        let sum1=Number(localStorage.getItem("nemex1"))||0;
+        too1.innerHTML=sum1;
+        let count1=0;
+        let ustgax1=document.getElementById("ustagax1")
+        btn1.addEventListener("click", function(){
+if(count1 < 6){
+    let randomtoo1=Math.floor(Math.random()*6)+1;
+    sum1+=randomtoo1;
+    zurag1.src="shoo"+randomtoo1+".png";
+    too1.innerHTML=sum1;
+    localStorage.setItem("nemex1",sum1);
+count1++;
+    if(count1==5){
+    btn1.style.display="none";
+}
+shalgax(); 
+}});
+ustgax1.addEventListener("click", function(){
+    localStorage.setItem("nemex1",0);
+    sum1 = 0;
+    too1.innerHTML = 0;
+    count1 = 0;
+    btn1.style.display = "block";
+});
+
+function shalgax(){
+    if(count==5 && count1==5){
+        if(sum > sum1){
+            alert("Тоглогч 1 хожлоо!");
+        }else if(sum1 > sum){
+            alert("Тоглогч 2 хожлоо!");
+        }else{
+            alert("Тэнцлээ!");
+        }
+    }
+}
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="random()">Санамсаргүй тоо</button>
+    <h2 id="result"></h2>
+    <br>
+    <br>
+    <input type="text" id="check" readonly />
+    <button onclick="shalga()">Шалгах</button><br><br>
+    <button onclick="addNum(0)">0</button>
+    <button onclick="addNum(1)">1</button>
+    <button onclick="addNum(2)">2</button>
+    <button onclick="addNum(3)">3</button>
+    <button onclick="addNum(4)">4</button>
+    <button onclick="addNum(5)">5</button>
+    <button onclick="addNum(6)">6</button>
+    <button onclick="addNum(7)">7</button>
+    <button onclick="addNum(8)">8</button>
+    <button onclick="addNum(9)">9</button>
+    <button onclick="clearInput()">C</button>
+
+    <a href="index.html">shoo xayx</a>
+<script>
+let num = 0;
+function random() {
+    num = Math.floor(Math.random() * (2000 - 1000 + 1)) + 1000;
+    document.getElementById("result").innerHTML = num;
+    setTimeout(function () {
+        document.getElementById("result").innerHTML = "";
+    }, 10);
+document.getElementById("check").value = "";}
+
+function addNum(n) {
+    document.getElementById("check").value += n;}
+
+function clearInput() {
+    document.getElementById("check").value = "";}
+
+function shalga() {
+    if (Number(document.getElementById("check").value) == num) {
+        alert("Зөв байна"+num);
+    } else {
+        alert("Буруу тоо байна " + num);
+         document.getElementById("check").value = "";}}
+</script>
+</body>
+</html>
